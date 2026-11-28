@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head data-own>
+<meta charset="utf-8" data-own>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-own>
+<title data-own>Weiyin Chen, Ph.D.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-own>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-own>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" data-own>
+<style data-own>
+/* Layout idea: Weiyin's six original pages as tabs, set in a quiet left-aligned academic column.
+   MIT cardinal red as the single accent; research figures sit beside the text they illustrate. */
+:root{
+  --bg:#fbfafa;
+  --surface:#ffffff;
+  --ink:#1d1b1c;
+  --muted:#5f5a5c;
+  --line:#e6e1e2;
+  --accent:#a31f34;      /* MIT red */
+  --accent-ink:#ffffff;
+  --accent-soft:#f7e9eb;
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141213; --surface:#1c191a; --ink:#ece7e8; --muted:#a69ea0; --line:#322c2e;
+    --accent:#e2687b; --accent-ink:#1a0d10; --accent-soft:#3a1f25; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141213; --surface:#1c191a; --ink:#ece7e8; --muted:#a69ea0; --line:#322c2e;
+  --accent:#e2687b; --accent-ink:#1a0d10; --accent-soft:#3a1f25; color-scheme: dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.62}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+img{max-width:100%}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top::before{content:"";display:block;height:4px;background:var(--accent)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:21px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;padding:6px 10px;border-radius:5px}
+nav a:hover{color:var(--accent)}
+nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+@media (max-width:640px){header.top .wrap{padding-top:8px;padding-bottom:8px} nav a{padding:5px 7px;font-size:14px}}
+
+main{padding:88px 0 88px;min-height:60vh}
+@media (max-width:640px){main{padding-top:56px}}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.4vw,46px);line-height:1.15;margin:0 0 28px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:500;font-size:28px;line-height:1.25;margin:0 0 16px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.3;margin:0 0 10px}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--accent);letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px}
+.prose{max-width:68ch}
+.prose p{margin:0 0 16px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;cursor:pointer;font-family:var(--body)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{color:var(--accent-ink);filter:brightness(1.08)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.block{padding:56px 0;border-top:1px solid var(--line)}
+.block:first-of-type{border-top:0;padding-top:0}
+
+/* Home */
+.home{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:start}
+.home .card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:22px 24px;font-size:15px}
+.home .card dl{margin:0;display:grid;gap:12px}
+.home .card dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.home .card dd{margin:2px 0 0}
+@media (max-width:860px){.home{grid-template-columns:1fr;gap:32px}}
+
+/* About */
+.about-head{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:end;margin-bottom:44px}
+.about-head img{width:240px;aspect-ratio:488/600;object-fit:cover;border-radius:8px;display:block}
+.about-head h1{margin:0 0 6px}
+.about-head .pos{font-weight:600;margin:0 0 8px}
+.about-head .aff{margin:0;color:var(--muted);line-height:1.55}
+@media (max-width:640px){.about-head{grid-template-columns:1fr;gap:20px} .about-head img{width:200px}}
+dl.timeline{margin:0;display:grid;grid-template-columns:150px 1fr;gap:16px 20px;max-width:820px}
+dl.timeline dt{font-family:var(--mono);font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+dl.timeline dd{margin:0}
+dl.timeline dd span.d{display:block;color:var(--muted);font-size:15px}
+ul.honors{list-style:none;margin:0;padding:0;max-width:820px}
+ul.honors li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:12px 0;border-top:1px solid var(--line)}
+ul.honors li:first-child{border-top:0}
+ul.honors .hn{font-weight:500}
+ul.honors .ho{color:var(--muted);font-size:15px;grid-column:1}
+@media (max-width:520px){dl.timeline{grid-template-columns:1fr;gap:2px} dl.timeline dd{margin-bottom:14px}}
+
+/* Research */
+.area{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.figs{display:grid;gap:20px}
+figure.fig{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+figure.fig figcaption{font-size:13.5px;font-weight:600;color:var(--ink);margin:0 0 8px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:4px;background:#fff;cursor:zoom-in}
+.area-num{font-family:var(--mono);font-size:13px;color:var(--accent);margin:0 0 4px}
+@media (max-width:860px){.area{grid-template-columns:1fr;gap:20px}}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.toc a{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--surface)}
+.toc a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Publications */
+.pubhead{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.legend{font-size:14px;color:var(--muted);font-family:var(--mono)}
+.pubtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.pubtools input[type=search]{font:inherit;font-size:14.5px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);flex:1 1 220px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.count{font-size:13.5px;color:var(--muted);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+ol.pubs{list-style:none;margin:0;padding:0}
+ol.pubs li{display:grid;grid-template-columns:46px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+ol.pubs li:first-child{border-top:0}
+.pn{font-family:var(--mono);font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
+.pt{font-weight:600;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.4}
+a.pt:hover{color:var(--accent);text-decoration:underline}
+.pa{font-size:14.5px;color:var(--muted);margin:4px 0 2px;line-height:1.5}
+.pa b{color:var(--ink);font-weight:600}
+.pc{font-size:14.5px;margin:0}
+.pp{font-size:13.5px;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pp .lbl{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:4px}
+.ptag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:1px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;font-weight:400;vertical-align:2px}
+.empty{padding:20px 0;color:var(--muted)}
+
+/* Events */
+ol.events{list-style:none;margin:0;padding:0;max-width:960px}
+ol.events li{display:grid;grid-template-columns:180px 1fr 220px;gap:24px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+ol.events li:first-child{border-top:0;padding-top:0}
+ol.events time,ol.events .edate{font-family:var(--mono);font-size:13.5px;color:var(--accent);padding-top:3px}
+ol.events img{width:100%;border-radius:6px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#fff}
+@media (max-width:760px){ol.events li{grid-template-columns:1fr;gap:8px} ol.events img{max-width:260px}}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;max-width:960px}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr;gap:28px}}
+.email{font-size:20px;font-family:var(--display)}
+.res h3{font-size:18px;margin-top:22px}
+.res h3:first-of-type{margin-top:0}
+.res ul{list-style:none;margin:0;padding:0}
+.res li{padding:8px 0;border-top:1px solid var(--line)}
+.res li:first-child{border-top:0}
+
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer .soc{display:flex;gap:14px}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:30;background:rgba(15,10,12,.82);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb figure{margin:0;max-width:min(1000px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px}
+.lb img{max-height:80vh;width:auto;max-width:100%;object-fit:contain;background:#fff;border-radius:6px;margin:0 auto}
+.lb figcaption{color:#fff;text-align:center;font-size:14px}
+
+/* Edit mode */
+.bar{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px)}
+.bar button{font:inherit;font-size:13.5px;font-weight:500;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.bar button.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.bar .status{font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.banner{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:14px}
+.banner .wrap{padding-top:10px;padding-bottom:10px}
+body.editing [data-path][contenteditable]{outline:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px;border-radius:2px;cursor:text;min-width:2ch}
+body.editing [data-path][contenteditable]:hover{background:var(--accent-soft)}
+body.editing [data-path][contenteditable]:focus{outline:2px solid var(--accent);background:var(--surface)}
+body.editing .pa b, body.editing .pt{font-weight:inherit}
+input.url,select.topic{font:inherit;font-size:12.5px;font-family:var(--mono);padding:4px 7px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);width:100%;max-width:520px;margin-top:4px;display:block}
+select.topic{width:auto;font-family:var(--body)}
+.fl{display:block;font-size:11.5px;font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+.ebtn{font:inherit;font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--accent);cursor:pointer;display:inline-block}
+.ebtn.del{color:var(--muted)}
+.ebtn.del:hover{color:#b42318;border-color:#b42318}
+.erow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+</style>
+</head>
+<body>
+<div id="app" data-own></div>
+<script type="application/json" id="content" data-own>
+{
+ "name": "Weiyin Chen, Ph.D.",
+ "links": {
+  "scholar": "https://scholar.google.com/citations?user=IIdnh8oAAAAJ&hl=en",
+  "linkedin": "https://www.linkedin.com/in/weiyin-chen-925792241",
+  "researchgate": "https://www.researchgate.net/profile/Weiyin-Chen"
+ },
+ "home": {
+  "title": "Welcome to my website!",
+  "subtitle": "About Me",
+  "paragraphs": [
+   "I am Weiyin Chen, an experimental material scientist and chemist.",
+   "I earned my Ph.D. in Chemistry from Rice University, where I conducted research under the supervision of [Prof. James Tour](https://jmtour.com/). My work focused on developing an ultrafast electrothermal method to synthesize energy materials and address battery recycling challenges, as well as exploring interfacial protection strategies for batteries.",
+   "Currently, I work as a postdoctoral researcher in [Prof. Ju Li’s group](https://dmse.mit.edu/people/faculty/ju-li/) at the Massachusetts Institute of Technology. My research combines machine learning, high-throughput experimentation, and *in operando* electrochemistry to design and optimize liquid electrolytes for batteries.",
+   "I am actively pursuing an academic career and preparing for the next steps."
+  ],
+  "button": "Learn More"
+ },
+ "about": {
+  "photo": "img/portrait.jpg",
+  "name": "Weiyin Chen, Ph.D.",
+  "position": "Postdoctoral Researcher",
+  "affiliation": [
+   "Department of Nuclear Science and Engineering",
+   "Department of Materials Science and Engineering",
+   "Massachusetts Institute of Technology"
+  ],
+  "eduTitle": "Education and Training",
+  "education": [
+   {
+    "when": "03/2023-present",
+    "what": "Postdoctoral Researcher, Massachusetts Institute of Technology, USA",
+    "detail": "Research Advisor: Professor Ju Li"
+   },
+   {
+    "when": "01/2023-03/2023",
+    "what": "Research Assistant, Rice University, USA",
+    "detail": "Research Advisor: Professor James M. Tour"
+   },
+   {
+    "when": "07/2018-12/2022",
+    "what": "Ph. D. in Chemistry, Rice University, USA",
+    "detail": "Research Advisor: Professor James M. Tour"
+   },
+   {
+    "when": "09/2014-06/2018",
+    "what": "B.S. in Chemistry, Hong Yi Class, Wuhan University, China",
+    "detail": "Research Advisor: Professor Lei Fu"
+   }
+  ],
+  "honorsTitle": "Selected Honors and Awards",
+  "honors": [
+   {
+    "name": "Rising Stars in Materials Science and Engineering",
+    "org": "Stanford/CMU/MIT/UIUC Workshop, 2025"
+   },
+   {
+    "name": "National Scholarship for Outstanding Self-Financed Students Abroad",
+    "org": "China Scholarship Council, 2023"
+   },
+   {
+    "name": "John L. Margrave Thesis Award",
+    "org": "Rice University, 2023"
+   },
+   {
+    "name": "NRE Young Star Researcher Gold Award",
+    "org": "Nano Research Energy, 2022"
+   },
+   {
+    "name": "Stauffer-Rothrock Fellowship",
+    "org": "Rice University, 2021"
+   },
+   {
+    "name": "Institute of Chemistry Scholarship",
+    "org": "Institute of Chemistry, Chinese Academy of Sciences, 2018"
+   },
+   {
+    "name": "Top grade award, 15th \"Challenge Cup\" National College Students Extracurricular Academic Science and Technology Works Competition",
+    "org": "Ministry of Education of the People's Republic of China, 2017"
+   },
+   {
+    "name": "Hong Yi School Chemistry Class Scholarship",
+    "org": "Wuhan University, 2016"
+   },
+   {
+    "name": "National Scholarship",
+    "org": "Ministry of Education of the People's Republic of China, 2015"
+   },
+   {
+    "name": "Freshman Scholarship for Basic Disciplines",
+    "org": "Wuhan University, 2014"
+   }
+  ]
+ },
+ "research": {
+  "title": "Research",
+  "overviewTitle": "Overview",
+  "overview": [
+   "Environmental concerns and economic incentives are reshaping how we approach energy and materials worldwide. Emerging interdisciplinary methodologies offer unprecedented opportunities to explore sustainable materials and renewable energy, providing valuable insights into some of the most pressing challenges faced by our communities.",
+   "I am a researcher in sustainable materials and renewable energy, specializing in synthesizing and recycling the energy materials for energy storage systems. My work integrates **novel material synthesis techniques**, ***in operando* electrochemistry**, **machine learning algorithms**, and **high-throughput automation devices**."
+  ],
+  "areas": [
+   {
+    "title": "Spent battery recycling",
+    "figures": [
+     {
+      "caption": "Electrothermal activation",
+      "src": "img/electrothermal-activation.jpg"
+     },
+     {
+      "caption": "Battery metals recovery",
+      "src": "img/battery-metals-recovery.jpg"
+     }
+    ],
+    "paragraphs": [
+     "The staggering accumulation of end-of-life lithium-ion batteries (LIBs) and the growing scarcity of battery metal sources have triggered an urgent call for an effective recycling strategy. However, it is challenging to reclaim these metals with both high efficiency and low environmental footprint.",
+     "I use here a pulsed dc flash Joule heating (FJH) strategy that heats the black mass, the combined anode and cathode from spent LIBs, to >2100 kelvin within seconds, leading to ~1000-fold increase in subsequent leaching kinetics. There are high recovery yields of all the battery metals, regardless of their chemistries, using even diluted acids like 0.01 M HCl, thereby lessening the secondary waste stream. The potential scalability of the FJH activation strategy is demonstrated. Life cycle analysis versus present recycling methods shows that FJH significantly reduces the environmental footprint of spent LIBs processing while turning it into an economically attractive process. Besides, I demonstrate that FJH method can achieve nondestructive recycling of metal oxide cathodes and graphite anode from spent LIBs.",
+     "Currently, I am exploring the upcycling of the spent electrodes using FJH method."
+    ]
+   },
+   {
+    "title": "Autonomous advanced electrolytes design",
+    "figures": [
+     {
+      "caption": "Liquid handling system",
+      "src": "img/liquid-handling-system.jpg"
+     }
+    ],
+    "paragraphs": [
+     "The desire for lighter and more powerful batteries promotes the development of metallic anodes and high voltage cathodes. However, their poor compatibility with the commercial electrolytes results in unsatisfied reversibility and severe safety concerns, hindering their practical applications.",
+     "Superior reversibility in rechargeable metal batteries depends on molecular features of the electrolyte components, and electro-mechano-chemical properties of interfacial passivating layer formed atop the electrodes. Here, I propose a collocated molecule generation and descriptor prediction protocol, coupled with an autonomous liquid handling platform and *in operando* transparent cells enabling efficient screening and systematical design of multinary electrolytes. Therefore, my system can reduce the labor and development time by 90%, and lower the cost by 80%.",
+     "I am interested in the electrolytes design for the other systems."
+    ]
+   },
+   {
+    "title": "Energy materials synthesis",
+    "figures": [
+     {
+      "caption": "Flash Joule heating",
+      "src": "img/flash-joule-heating.jpg"
+     },
+     {
+      "caption": "Laser-induced method",
+      "src": "img/laser-induced-method.jpg"
+     },
+     {
+      "caption": "Surface sanding",
+      "src": "img/surface-sanding.jpg"
+     }
+    ],
+    "paragraphs": [
+     "Electric heating methods are being developed and applied to electrify industrial processes and reduce their carbon emissions. Direct Joule heating is an energy-efficient electric heating technique that has been widely demonstrated at the bench scale and has the potential to replace certain energy- and carbon-intensive processes.",
+     "Flash Joule heating (FJH) uses pulsed current discharge to rapidly heat materials directly to the desired temperature. It offers ultrahigh temperature capability (>3,000 °C), rapid heating and cooling rates (>100 °C per second), short processing durations (milliseconds to seconds), and high energy efficiency (approaching ~100%).",
+     "To date, a variety of carbon-based and functional inorganic materials have been synthesized using FJH from both virgin and waste feedstocks. Potential applications of these materials include, but are not limited to, efficient electro-catalysts, additives for polymers and cement, remediation of persistent chemicals such as per- and polyfluoroalkyl substances (PFAS), and high-performance electrode materials.",
+     "I am interested in the other novel material synthesis techniques, including laser-induced strategy, plasma under the controlled atmosphere, high energy ball milling and sanding method."
+    ]
+   }
+  ]
+ },
+ "publications": {
+  "title": "Publications",
+  "intro": "Click for full publication list: [Google Scholar](https://scholar.google.com/citations?user=IIdnh8oAAAAJ&hl=en)",
+  "legend": "# equal contribution · * corresponding author",
+  "listTitle": "Selected Publications",
+  "items": [
+   {
+    "title": "Small Congeneric Solvents for Practical Sodium Metal Batteries",
+    "url": "https://doi.org/10.1016/j.joule.2026.102585",
+    "authors": "Chen, W.#; Hsu, C. -W.#; Kilgallon, L. J.#; Kim, S. Y.#; Lim, H.; Niu, Y.; Phong, J. K.; Ko, K.; Kwon, C.; Lancaster, T.; Liu, V. Y.; Huang, Y.; Zhang, Z.; Johnson, J. A.*; Li, J.*",
+    "cite": "*Joule* 2027, 11,102585.",
+    "year": "2027",
+    "press": "[MIT news](https://news.mit.edu/2026/solving-solvent-problem-sodium-metal-batteries-0804) | [NSE news](https://nse.mit.edu/solving-the-solvent-problem/)",
+    "topic": "elec"
+   },
+   {
+    "title": "Ultrafast Synthesis of Bi–Sr–Ca–Cu–O Superconductor within Seconds via Thermal Shock",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S1359646226003192",
+    "authors": "Liu, V. Y.#; Chen, W.#; Huang, Y.#; Lin, Z.; Zheng, E. Y.; Niu, Y.; Zhang, B.; Li, J.*",
+    "cite": "*Scr. Mater.* 2026, 284, 117482.",
+    "year": "2026",
+    "press": "[Research Cloud](https://mp.weixin.qq.com/s/Tsp-wNB_OG4AkVvgLkCP3g) (Chinese)",
+    "topic": "syn"
+   },
+   {
+    "title": "Hybrid Solvating Electrolytes for Practical Sodium Metal Batteries",
+    "url": "https://www.cell.com/joule/abstract/S2542-4351(24)00547-6",
+    "authors": "Chen, W.; Park, J. -S.; Kwon, C.; Plaza-Rivera, C. O.; Hsu, C. -W.; Phong, J. K.; Kilgallon, L. J.; Wang, D.; Dai, T.; Kim, S. Y.; Zhu, G.; Gao, Y.; Ren, Z.; Zhang, Z.; Lim, H.; Shao-Horn, Y.; Johnson, J. A.; Li, J.*",
+    "cite": "*Joule* 2025, 9, 101811.",
+    "year": "2025",
+    "press": "[Cell Press](https://mp.weixin.qq.com/s/Md-VR8qWA2HZTj4l--216g) (Chinese) | [Mat+](https://mp.weixin.qq.com/s/CKHFmWnIvDD8wR3v_-v7mw) (Chinese)",
+    "topic": "elec"
+   },
+   {
+    "title": "Nondestructive Flash Cathode Recycling",
+    "url": "https://www.nature.com/articles/s41467-024-50324-x",
+    "authors": "Chen, W.#; Cheng, Y.#; Chen, J.#; Bets, K. V.; Salvatierra, R. V.; Ge, C.; Li, J. T.; Luong, D. X.; Kittrell, C.; Wang, Z.; McHugh, E. A.; Gao, G.; Deng, B.; Han, Y.; Yakobson, B. I.*; Tour, J. M.*",
+    "cite": "*Nat. Commun.* 2024, 15, 6250.",
+    "year": "2024",
+    "press": "[EurekAlert!](https://www.eurekalert.org/news-releases/1052498)",
+    "topic": "recy"
+   },
+   {
+    "title": "Battery Metals Recycling by Flash Joule Heating",
+    "url": "https://www.science.org/doi/full/10.1126/sciadv.adh5131",
+    "authors": "Chen, W.#; Chen, J.#; Bets, K. V.; Salvatierra, R. V.; Wyss, K. M.; Gao, G.; Choi, C. H.; Deng, B.; Wang, X.; Li, J. T.; Kittrell, C.; La, N.; Eddy, L.; Scotland, P.; Cheng, Y.; Xu, S.; Li, B.; Tomson, M. B.; Han, Y.; Yakobson, B. I.*; Tour, J. M.*",
+    "cite": "*Sci. Adv.* 2023, 9, eadh5131.",
+    "year": "2023",
+    "press": "[DeepTech](https://mp.weixin.qq.com/s/ZlHt_RmqSRZ2CSHSGMGtBg) (Chinese) | [Physics World](https://physicsworld.com/a/flash-heating-technique-extracts-valuable-metals-from-battery-waste-quickly-and-cheaply/)",
+    "topic": "recy"
+   },
+   {
+    "title": "Flash Recycling of Graphite Anodes",
+    "url": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adma.202207303",
+    "authors": "Chen, W.; Salvatierra, R. V.; Li, J. T.; Kittrell, C.; Beckham, J. L.; Wyss, K. M.; La, N.; Savas, P. E.; Ge, C.; Advincula, P. A.; Scotland, P.; Eddy, L.; Deng, B.; Yuan, Z.; Tour, J. M.*",
+    "cite": "*Adv. Mater.* 2023, 35, 202207303.",
+    "year": "2023",
+    "press": "[Chemical & Engineering News](https://cen.acs.org/environment/recycling/Battery-anodes-recycled-flash/100/web/2022/12)",
+    "topic": "recy"
+   },
+   {
+    "title": "Turbostratic Boron-Carbon-Nitrogen and Boron-Nitride by Flash Joule Heating",
+    "url": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adma.202202666",
+    "authors": "Chen, W.; Li, J. T.; Ge, C.; Yuan, Z.; Algozeeb, W. A.; Advincula, P. A.; Gao, G.; Chen, J.; Ling, K.; Choi, C. H.; McHugh, E. A.; Wyss, K. M.; Luong, D. X.; Wang, Z.; Han, Y.; Tour, J. M.*",
+    "cite": "*Adv. Mater.* 2022, 34, 2202666.",
+    "year": "2022",
+    "press": "",
+    "topic": "syn"
+   },
+   {
+    "title": "Brushed Metals for Rechargeable Metal Batteries",
+    "url": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adma.202202668",
+    "authors": "Chen, W.; Salvatierra, R. V.; Li, J. T.; Luong, D. X.; Beckham, J. L.; Li, V. D.; La, N.; Xu, J.; Tour, J. M.*",
+    "cite": "*Adv. Mater.* 2022, 34, 2202668.",
+    "year": "2022",
+    "press": "",
+    "topic": "elec"
+   },
+   {
+    "title": "Laser-Induced Silicon Oxide for Anode-Free Lithium Metal Batteries",
+    "url": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adma.202002850",
+    "authors": "Chen, W.; Salvatierra, R. V.; Ren, M.; Chen, J.; Stanford, M. G.; Tour, J. M.*",
+    "cite": "*Adv. Mater.* 2020, 32, 2002850.",
+    "year": "2020",
+    "press": "",
+    "topic": "elec"
+   },
+   {
+    "title": "Heteroatom-Doped Flash Graphene",
+    "url": "https://pubs.acs.org/doi/full/10.1021/acsnano.2c01136",
+    "authors": "Chen, W.#; Ge, C.#; Li, J. T.; Beckham, J. L.; Yuan, Z.; Wyss, K. M.; Advincula, P. A.; Eddy, L.; Kittrell, C.; Chen, J.; Luong, D. X.; Tour, J. M.*",
+    "cite": "*ACS Nano* 2022, 16, 6646-6656.",
+    "year": "2022",
+    "press": "",
+    "topic": "syn"
+   },
+   {
+    "title": "Millisecond Conversion of Metastable 2D Materials by Flash Joule Heating",
+    "url": "https://pubs.acs.org/doi/full/10.1021/acsnano.0c08460",
+    "authors": "Chen, W.; Wang, Z.; Bets, K. V.; Luong, D. X.; Ren, M.; Stanford, M. G.; McHugh, E. A.; Algozeeb, W. A.; Guo, H.; Gao, G.; Deng. B.; Chen, J.; Li, J. T.; Carsten, W. T.; Yakobson, B. I.*; Tour, J. M.*",
+    "cite": "*ACS Nano* 2021, 15, 1282-1290.",
+    "year": "2021",
+    "press": "[MRS Bulletin](https://link.springer.com/article/10.1557/s43577-021-00085-5)",
+    "topic": "syn"
+   },
+   {
+    "title": "Ultrafast and Controllable Phase Evolution by Flash Joule Heating",
+    "url": "https://pubs.acs.org/doi/full/10.1021/acsnano.1c03536",
+    "authors": "Chen, W.; Li, J. T.; Wang, Z.; Algozeeb, W. A.; Luong, D. X.; Kittrell, C.; McHugh, E. A.; Advincula, P. A.; Wyss, K. M.; Beckham, J. L.; Stanford, M. G.; Jiang, B.; Tour, J. M.*",
+    "cite": "*ACS Nano* 2021, 15, 11158-11167.",
+    "year": "2021",
+    "press": "",
+    "topic": "syn"
+   },
+   {
+    "title": "Robust Superhydrophobic Surfaces via Sand-In Method",
+    "url": "https://pubs.acs.org/doi/full/10.1021/acsami.2c05076",
+    "authors": "Chen, W.#; Wang, W.#; Luong, D. X.#; Li, J. T.; Granja, V.; Advincula, P. A.; Ge, C.; Chyan, Y.; Yang, K.; Algozeeb, W. A.; Higgs III, C. F.*; Tour, J. M.*",
+    "cite": "*ACS Appl. Mater. Interfaces* 2022, 14, 35053-35063.",
+    "year": "2022",
+    "press": "[Physics World](https://physicsworld.com/a/simple-sanding-technique-makes-superhydrophobic-surfaces/?alm_mvr=0) | [Materials Today](https://www.materialstoday.com/surface-science/news/making-surfaces-waterrepellent-with-sandpaper/) | [Nano Werk](https://www.nanowerk.com/nanotechnology-news2/newsid=61226.php)",
+    "topic": "syn"
+   },
+   {
+    "title": "Laser-Induced Glassy Carbon Nanofiber Trees",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S000862232300739X",
+    "authors": "Li, J. T.#; Wyss, K. M.#; Chen, W.#; Chen, J.; Deng, B.; Beckham, J. L.; Advincula, P. A.; Savas, P. E.; Li, V. D.; Jin, O.; Tour, J. M.*",
+    "cite": "*Carbon* 2023, 215, 118494.",
+    "year": "2023",
+    "press": "",
+    "topic": "syn"
+   },
+   {
+    "title": "Crystal-Field Tuning of Photoluminescence in Two-Dimensional Materials with Embedded Lanthanide Ions",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/anie.201711071",
+    "authors": "Xu, D.#; Chen, W.#; Zeng, M.#; Xue, H.; Chen, Y.; Sang, X.; Xiao, Y.; Zhang, T.; Unocic, R. R.; Xiao, K.; Fu, L.*",
+    "cite": "*Angew. Chem. Int. Ed.* 2018, 57, 755-759.",
+    "year": "2018",
+    "press": "",
+    "topic": "syn"
+   }
+  ]
+ },
+ "events": {
+  "title": "Events",
+  "items": [
+   {
+    "date": "December 5, 2025",
+    "text": "Dr. Chen attended **3rd KAIST-MIT Future Energy Initiative Symposium** in Cambridge, and gave an oral presentation \"*Hybrid Solvating Electrolytes for Practical Metal Batteries*\".",
+    "image": "img/event-kaist-mit.jpg"
+   },
+   {
+    "date": "October 12-16, 2025",
+    "text": "Dr. Chen attended **248th ECS Meeting** in Chicago, and gave an oral presentation \"*Hybrid Solvating Electrolytes for Practical Metal Batteries*\".",
+    "image": ""
+   },
+   {
+    "date": "September 8-9, 2025",
+    "text": "Dr. Chen attended **Rising Stars in Materials Science & Engineering** workshop in University of Illinois Urbana-Champaign.",
+    "image": "img/event-rising-stars.jpg"
+   },
+   {
+    "date": "August 17-21, 2025",
+    "text": "Dr. Chen attended **ACS Fall 2025** meeting in Washington, D.C., and gave an oral presentation \"*Flash Recycling of Spent Batteries*\".",
+    "image": ""
+   },
+   {
+    "date": "July 23, 2025",
+    "text": "Personal website created!",
+    "image": "img/event-website.jpg"
+   }
+  ]
+ },
+ "contact": {
+  "title": "Contact",
+  "email": "weiyin@mit.edu",
+  "resourcesTitle": "Self-Improvement Resources",
+  "groups": [
+   {
+    "title": "Useful Skills",
+    "items": [
+     {
+      "label": "How to Make Your Own Academic Website",
+      "url": "https://graduate.rice.edu/news/current-news/how-make-your-own-academic-website"
+     }
+    ]
+   },
+   {
+    "title": "Faculty Job Search Series",
+    "items": [
+     {
+      "label": "Overview",
+      "url": "https://mitcommlab.mit.edu/eecs/commkit/faculty-application/"
+     },
+     {
+      "label": "Cover Letter",
+      "url": "https://mitcommlab.mit.edu/eecs/commkit/cover-letter-for-a-faculty-position/"
+     },
+     {
+      "label": "Research Statement",
+      "url": "https://mitcommlab.mit.edu/eecs/commkit/faculty-application-research-statement/"
+     },
+     {
+      "label": "Teaching Statement",
+      "url": "https://mitcommlab.mit.edu/eecs/commkit/faculty-application-teaching-statement/"
+     },
+     {
+      "label": "Diversity Statement",
+      "url": "https://mitcommlab.mit.edu/eecs/commkit/faculty-application-diversity-statement/"
+     },
+     {
+      "label": "Academic Interviews",
+      "url": "https://capd.mit.edu/resources/academic-interviews-faculty-positions/"
+     }
+    ]
+   }
+  ]
+ },
+ "footer": "© 2025 by Weiyin Chen, PhD."
+}
+</script>
+<script id="main" data-own>
+(function(){
+'use strict';
+const SHELL = document.documentElement.cloneNode(true);
+let state = JSON.parse(document.getElementById('content').textContent);
+let saved = JSON.stringify(state);
+let editing = false, art = null, dirty = false;
+const VIEWS = [['home','Home'],['about','About'],['research','Research'],['publications','Publications'],['events','Events'],['contact','Contact']];
+const TOPICS = {elec:'Electrolytes & interfaces', recy:'Recycling', syn:'Materials synthesis'};
+const pf = {q:'', topic:'all', press:false};
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function md(s){
+  return esc(s)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m,t,u)=> editing ? t : `<a href="${u}">${t}</a>`)
+    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+    .replace(/\*([^*]+)\*/g,'<i>$1</i>');
+}
+const authorsFmt = s => esc(s).replace(/(Chen, W\.[#*]*)/g,'<b>$1</b>');
+const safeUrl = u => /^(https?:\/\/|mailto:)/i.test(u || '') ? u : '';
+const imgSrc = u => /^(img\/[\w.-]+|data:image\/)/.test(u || '') ? u : '';
+const view = () => { const h = location.hash.slice(1); return VIEWS.some(v=>v[0]===h) ? h : 'home'; };
+
+function getP(path){ return path.split('.').reduce((o,k)=>o==null?o:o[k], state); }
+function setP(path, v){ const ks=path.split('.'); let o=state; for(let i=0;i<ks.length-1;i++) o=o[ks[i]]; o[ks[ks.length-1]]=v; }
+
+// Editable text. In view mode it is formatted; in edit mode it shows the raw text to type into.
+function T(path, tag='span', cls='', kind='md'){
+  const v = getP(path) || '', c = cls ? ` class="${cls}"` : '';
+  if (editing) return `<${tag}${c} data-path="${path}" contenteditable="true" spellcheck="true">${esc(v)}</${tag}>`;
+  return `<${tag}${c}>${kind==='authors' ? authorsFmt(v) : md(v)}</${tag}>`;
+}
+const U = (path,label) => editing ? `<label class="fl">${esc(label)}<input class="url" data-path="${path}" value="${esc(getP(path)||'')}" placeholder="https://…" id="u-${path.replace(/\./g,'-')}"></label>` : '';
+const A = (url, inner, cls='') => { const u=safeUrl(url); const c=cls?` class="${cls}"`:''; return u && !editing ? `<a${c} href="${esc(u)}">${inner}</a>` : `<span${c}>${inner}</span>`; };
+const ADD = (list,label) => editing ? `<button type="button" class="ebtn" data-add="${list}">+ ${esc(label)}</button>` : '';
+const DEL = (list,i,label='Remove') => editing ? `<button type="button" class="ebtn del" data-del="${list}.${i}">${esc(label)}</button>` : '';
+const UP = (list,i) => editing && i>0 ? `<button type="button" class="ebtn" data-up="${list}.${i}">Move up</button>` : '';
+const ROW = (...b) => editing ? `<div class="erow">${b.join('')}</div>` : '';
+function IMG(path, alt, cls=''){
+  const src = imgSrc(getP(path));
+  const img = src ? `<img src="${esc(src)}" alt="${esc(alt)}"${cls?` class="${cls}"`:''} data-lb="${esc(alt)}">` : '';
+  if (!editing) return img;
+  const id = 'f-'+path.replace(/\./g,'-');
+  return `${img}<div class="erow"><label class="ebtn" for="${id}" style="cursor:pointer">${src?'Replace image':'Add image'}</label><input type="file" id="${id}" accept="image/*" data-img="${path}" hidden>${src?`<button type="button" class="ebtn del" data-clear="${path}">Remove image</button>`:''}</div>`;
+}
+
+/* ---------- Views ---------- */
+function vHome(){
+  const h = state.home, L = state.links, a = state.about;
+  return `<div class="home"><div>
+      <h1>${T('home.title')}</h1>
+      <h2>${T('home.subtitle')}</h2>
+      <div class="prose">${h.paragraphs.map((p,i)=>`${T('home.paragraphs.'+i,'p')}${editing?DEL('home.paragraphs',i,'Remove paragraph'):''}`).join('')}</div>
+      ${ROW(ADD('home.paragraphs','Add paragraph'))}
+      <div class="links"><a class="btn primary" href="#about">${editing?T('home.button'):esc(h.button)}</a>${A(L.scholar,'Google Scholar','btn')}${A(L.linkedin,'LinkedIn','btn')}</div>
+      ${editing?`<div class="hint">Links in text use [text](https://…). Bold: **text**. Italic: *text*.</div>${U('links.scholar','Google Scholar link')}${U('links.linkedin','LinkedIn link')}`:''}
+    </div>
+    <aside class="card" aria-label="At a glance"><dl>
+      <div><dt>Position</dt><dd>${esc(a.position)}</dd></div>
+      <div><dt>Affiliation</dt><dd>${a.affiliation.map(esc).join('<br>')}</dd></div>
+      <div><dt>Email</dt><dd>${A('mailto:'+state.contact.email, esc(state.contact.email))}</dd></div>
+    </dl></aside></div>`;
+}
+function vAbout(){
+  const a = state.about;
+  return `<div class="about-head"><div>${IMG('about.photo','Portrait of '+a.name)}</div><div>
+      <h1>${T('about.name')}</h1><p class="pos">${T('about.position')}</p>
+      <p class="aff">${a.affiliation.map((x,i)=>`${T('about.affiliation.'+i)}${editing?' '+DEL('about.affiliation',i):''}`).join('<br>')}</p>${ROW(ADD('about.affiliation','Add line'))}
+    </div></div>
+    <section class="block"><h2>${T('about.eduTitle')}</h2><dl class="timeline">${a.education.map((e,i)=>
+      `<dt>${T(`about.education.${i}.when`)}</dt><dd>${T(`about.education.${i}.what`)}<span class="d">${T(`about.education.${i}.detail`)}</span>${ROW(UP('about.education',i),DEL('about.education',i))}</dd>`).join('')}</dl>
+      ${ROW(ADD('about.education','Add entry at top'))}</section>
+    <section class="block"><h2>${T('about.honorsTitle')}</h2><ul class="honors">${a.honors.map((h,i)=>
+      `<li>${T(`about.honors.${i}.name`,'span','hn')}${T(`about.honors.${i}.org`,'span','ho')}${ROW(UP('about.honors',i),DEL('about.honors',i))}</li>`).join('')}</ul>
+      ${ROW(ADD('about.honors','Add award at top'))}</section>`;
+}
+function vResearch(){
+  const r = state.research;
+  return `<h1>${T('research.title')}</h1>
+    ${editing?'':`<nav class="toc" aria-label="Research areas">${r.areas.map((x,i)=>`<a href="#research" data-jump="area-${i}">${esc(x.title)}</a>`).join('')}</nav>`}
+    <section class="block" style="padding-top:32px"><h2>${T('research.overviewTitle')}</h2>
+      <div class="prose">${r.overview.map((p,i)=>`${T('research.overview.'+i,'p')}${editing?DEL('research.overview',i,'Remove paragraph'):''}`).join('')}</div>${ROW(ADD('research.overview','Add paragraph'))}</section>
+    ${r.areas.map((ar,i)=>`<section class="block" id="area-${i}">
+      <p class="area-num">${String(i+1).padStart(2,'0')}</p><h2>${T(`research.areas.${i}.title`)}</h2>
+      <div class="area">
+        <div class="figs">${ar.figures.map((f,j)=>`<figure class="fig">${T(`research.areas.${i}.figures.${j}.caption`,'figcaption')}${IMG(`research.areas.${i}.figures.${j}.src`, f.caption)}${ROW(UP(`research.areas.${i}.figures`,j),DEL(`research.areas.${i}.figures`,j,'Remove figure'))}</figure>`).join('')}${ROW(ADD(`research.areas.${i}.figures`,'Add figure'))}</div>
+        <div class="prose">${ar.paragraphs.map((p,j)=>`${T(`research.areas.${i}.paragraphs.${j}`,'p')}${editing?DEL(`research.areas.${i}.paragraphs`,j,'Remove paragraph'):''}`).join('')}${ROW(ADD(`research.areas.${i}.paragraphs`,'Add paragraph'))}</div>
+      </div>${ROW(UP('research.areas',i),DEL('research.areas',i,'Remove this research area'))}</section>`).join('')}
+    ${ROW(ADD('research.areas','Add research area'))}`;
+}
+function pubVisible(p){
+  if (editing) return true;
+  if (pf.topic!=='all' && p.topic!==pf.topic) return false;
+  if (pf.press && !p.press) return false;
+  if (pf.q){ const hay=(p.title+' '+p.authors+' '+p.cite+' '+p.year).toLowerCase(); if(!pf.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w))) return false; }
+  return true;
+}
+function pubList(){
+  const P = state.publications.items, n = P.length;
+  const rows = P.map((p,i)=>{ if(!pubVisible(p)) return '';
+    const b = `publications.items.${i}`;
+    return `<li><span class="pn">${n-i}.</span><div>
+      ${A(p.url, T(b+'.title'), 'pt')}${editing?'':`<span class="ptag">${esc(TOPICS[p.topic]||'')}</span>`}
+      ${T(b+'.authors','p','pa','authors')}
+      ${T(b+'.cite','p','pc')}
+      ${p.press||editing?`<p class="pp"><span class="lbl">Highlighted Press</span>${T(b+'.press')}</p>`:''}
+      ${editing?`${U(b+'.url','Paper link')}<label class="fl">Topic <select class="topic" data-path="${b}.topic" id="t-${i}">${Object.entries(TOPICS).map(([k,v])=>`<option value="${k}"${p.topic===k?' selected':''}>${esc(v)}</option>`).join('')}</select></label><label class="fl">Year (used by search)<input class="url" style="max-width:120px" data-path="${b}.year" value="${esc(p.year)}" id="y-${i}"></label>${ROW(UP('publications.items',i),DEL('publications.items',i,'Remove publication'))}`:''}
+    </div></li>`; }).join('');
+  const shown = P.filter(pubVisible).length;
+  return {rows: rows || `<li class="empty">No publications match. Clear the search or pick “All”.</li>`, shown, n};
+}
+function vPublications(){
+  const p = state.publications, L = state.links, list = pubList();
+  return `<h1>${T('publications.title')}</h1>
+    <div class="pubhead"><p style="margin:0">${T('publications.intro')}</p>${A(L.researchgate,'Request Full-Text','btn')}</div>
+    <p class="legend">${T('publications.legend')}</p>
+    ${U('links.researchgate','Request Full-Text link')}
+    <h2 style="margin-top:28px">${T('publications.listTitle')}</h2>
+    ${editing?ROW(ADD('publications.items','Add publication at top')):`<div class="pubtools" role="search">
+      <label for="pq" class="fl" style="position:absolute;left:-9999px">Search publications</label>
+      <input type="search" id="pq" placeholder="Search title, author, journal or year" value="${esc(pf.q)}">
+      <div class="chips" role="group" aria-label="Filter by topic">${[['all','All'],...Object.entries(TOPICS)].map(([k,v])=>`<button type="button" class="chip" data-topic="${k}" aria-pressed="${pf.topic===k}">${esc(v)}</button>`).join('')}
+        <button type="button" class="chip" data-press="1" aria-pressed="${pf.press}">With press coverage</button></div></div>`}
+    <p class="count" id="pcount" aria-live="polite">${editing?`${list.n} publications`:`Showing ${list.shown} of ${list.n}`}</p>
+    <ol class="pubs" id="publist">${list.rows}</ol>`;
+}
+function vEvents(){
+  const e = state.events;
+  return `<h1>${T('events.title')}</h1>${ROW(ADD('events.items','Add event at top'))}
+    <ol class="events">${e.items.map((x,i)=>`<li>${T(`events.items.${i}.date`,'span','edate')}<div>${T(`events.items.${i}.text`,'p','','md').replace('<p>','<p style="margin:0">')}${ROW(UP('events.items',i),DEL('events.items',i,'Remove event'))}</div><div>${IMG(`events.items.${i}.image`, x.date)}</div></li>`).join('')}</ol>`;
+}
+function vContact(){
+  const c = state.contact;
+  return `<h1>${T('contact.title')}</h1><div class="contact-grid">
+    <div><p class="fl" style="margin:0 0 6px">Email</p><p class="email" style="margin:0">${editing?T('contact.email'):A('mailto:'+c.email, esc(c.email))}</p></div>
+    <div class="res"><h2>${T('contact.resourcesTitle')}</h2>${c.groups.map((g,i)=>`<h3>${T(`contact.groups.${i}.title`)}</h3><ul>${g.items.map((it,j)=>
+      `<li>${A(it.url, T(`contact.groups.${i}.items.${j}.label`))}${U(`contact.groups.${i}.items.${j}.url`,'Link')}${ROW(DEL(`contact.groups.${i}.items`,j))}</li>`).join('')}</ul>${ROW(ADD(`contact.groups.${i}.items`,'Add link'),DEL('contact.groups',i,'Remove group'))}`).join('')}
+      ${ROW(ADD('contact.groups','Add resource group'))}</div></div>`;
+}
+const RENDER = {home:vHome, about:vAbout, research:vResearch, publications:vPublications, events:vEvents, contact:vContact};
+
+function render(){
+  const v = view();
+  const nav = `<header class="top"><div class="wrap"><a class="brand" href="#home">${esc(state.name)}</a><nav aria-label="Pages"><ul>${VIEWS.map(([k,l])=>`<li><a href="#${k}"${k===v?' aria-current="page"':''}>${l}</a></li>`).join('')}</ul></nav></div></header>`;
+  const banner = editing ? `<div class="banner"><div class="wrap"><b>Editing ${esc(VIEWS.find(x=>x[0]===v)[1])}.</b> Click any outlined text to change it, and switch tabs to edit other pages. Nothing is saved for visitors until you press <b>Save &amp; publish</b>.</div></div>` : '';
+  const L = state.links;
+  const footer = `<footer><div class="wrap">${T('footer')}<span class="soc">${A(L.linkedin,'LinkedIn')}${A(L.scholar,'Google Scholar')}</span></div></footer>`;
+  const bar = !art ? '' : editing
+    ? `<div class="bar"><span class="status" id="status" role="status">${dirty?'Unsaved changes':'No changes yet'}</span><button type="button" data-act="cancel">Discard changes</button><button type="button" class="go" data-act="save">Save &amp; publish</button></div>`
+    : `<div class="bar"><button type="button" data-act="edit">Edit page</button></div>`;
+  document.getElementById('app').innerHTML = nav + banner + `<main class="wrap" id="main-c">${RENDER[v]()}</main>` + footer + bar;
+  document.body.classList.toggle('editing', editing);
+  document.title = (v==='home' ? '' : VIEWS.find(x=>x[0]===v)[1] + ' | ') + 'Weiyin Chen, Ph.D.';
+}
+function refreshPubs(){
+  const l = pubList(); document.getElementById('publist').innerHTML = l.rows;
+  document.getElementById('pcount').textContent = `Showing ${l.shown} of ${l.n}`;
+  document.querySelectorAll('.chip[data-topic]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.topic===pf.topic)));
+  const pb=document.querySelector('.chip[data-press]'); if(pb) pb.setAttribute('aria-pressed', String(pf.press));
+}
+
+/* ---------- Editing ---------- */
+function collect(){
+  document.querySelectorAll('#app [data-path]').forEach(el=>{
+    const v = (el.tagName==='INPUT'||el.tagName==='SELECT') ? el.value.trim() : el.innerText.replace(/ /g,' ').replace(/\s*\n+\s*/g,' ').trim();
+    setP(el.dataset.path, v);
+  });
+}
+function blankFor(k){
+  const y = String(new Date().getFullYear());
+  if (k==='publications.items') return {title:'New Paper Title',url:'',authors:'Chen, W.; Coauthor, A.; Li, J.*',cite:'*Journal* '+y+', volume, pages.',year:y,press:'',topic:'elec'};
+  if (k==='events.items') return {date:'Month Day, Year',text:'Dr. Chen attended **Meeting name** in City, and gave an oral presentation "*Talk title*".',image:''};
+  if (k==='about.honors') return {name:'New award',org:'Organization, '+y};
+  if (k==='about.education') return {when:'MM/YYYY-present',what:'Position, Institution, Country',detail:'Research Advisor: Professor Name'};
+  if (k==='research.areas') return {title:'New research area',figures:[],paragraphs:['Describe this research area.']};
+  if (/figures$/.test(k)) return {caption:'Figure caption',src:''};
+  if (k==='contact.groups') return {title:'New group',items:[]};
+  if (/items$/.test(k)) return {label:'New link',url:''};
+  return 'New text.';
+}
+const TOP = new Set(['publications.items','events.items','about.honors','about.education']);
+function mark(){ dirty=true; const s=document.getElementById('status'); if(s) s.textContent='Unsaved changes'; }
+function buildDocument(){
+  const clone = SHELL.cloneNode(true);
+  [...clone.attributes].forEach(a=>{ if(a.name!=='lang') clone.removeAttribute(a.name); });
+  clone.querySelectorAll('head > *, body > *').forEach(n=>{ if(!n.hasAttribute('data-own')) n.remove(); });
+  const body = clone.querySelector('body'); [...body.attributes].forEach(a=>body.removeAttribute(a.name));
+  clone.querySelector('#app').innerHTML = '';
+  clone.querySelector('#content').textContent = '\n' + JSON.stringify(state, null, 1).replace(/</g,'\\u003c') + '\n';
+  return '<!DOCTYPE html>\n' + clone.outerHTML;
+}
+function status(m){ const s=document.getElementById('status'); if(s) s.textContent=m; }
+
+document.addEventListener('click', async e=>{
+  const img = e.target.closest('img[data-lb]');
+  if (img && !editing){ openLb(img.src, img.dataset.lb); return; }
+  const j = e.target.closest('[data-jump]');
+  if (j){ e.preventDefault(); const t=document.getElementById(j.dataset.jump); if(t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); return; }
+  const b = e.target.closest('button'); if(!b) return;
+  if (b.dataset.topic){ pf.topic=b.dataset.topic; refreshPubs(); return; }
+  if (b.dataset.press){ pf.press=!pf.press; refreshPubs(); return; }
+  if (b.dataset.add){ collect(); const k=b.dataset.add, l=getP(k), it=blankFor(k); TOP.has(k)?l.unshift(it):l.push(it); mark(); render(); return; }
+  if (b.dataset.del){ collect(); const p=b.dataset.del.split('.'), i=+p.pop(); getP(p.join('.')).splice(i,1); mark(); render(); return; }
+  if (b.dataset.up){ collect(); const p=b.dataset.up.split('.'), i=+p.pop(), l=getP(p.join('.')); [l[i-1],l[i]]=[l[i],l[i-1]]; mark(); render(); return; }
+  if (b.dataset.clear){ collect(); setP(b.dataset.clear,''); mark(); render(); return; }
+  const act = b.dataset.act;
+  if (act==='edit'){ editing=true; dirty=false; render(); }
+  else if (act==='cancel'){ state=JSON.parse(saved); editing=false; dirty=false; render(); }
+  else if (act==='save'){
+    collect();
+    if (JSON.stringify(state)===saved){ editing=false; dirty=false; render(); return; }
+    b.disabled=true; status('Publishing…');
+    try { await art.publish(buildDocument()); saved=JSON.stringify(state); dirty=false; status('Published. Reloading…'); }
+    catch(err){
+      b.disabled=false; const m=String((err&&(err.code||err.message))||err);
+      if (/conflict/i.test(m)) status('A newer version was saved elsewhere. The page will reload with it.');
+      else if (/not_writer|not_granted/i.test(m)) status('You can view this page but not save changes to it.');
+      else status('Could not publish: '+m);
+    }
+  }
+});
+document.addEventListener('input', e=>{
+  if (e.target.id==='pq'){ pf.q=e.target.value.trim(); refreshPubs(); return; }
+  if (editing && e.target.closest('[data-path]')) mark();
+});
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape'){ const lb=document.querySelector('.lb'); if(lb) lb.remove(); }
+  if (e.key==='Enter' && e.target.isContentEditable){ e.preventDefault(); e.target.blur(); }
+});
+document.addEventListener('paste', e=>{ if(!e.target.isContentEditable) return; e.preventDefault();
+  const t=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\s*\n+\s*/g,' '); document.execCommand('insertText',false,t); });
+document.addEventListener('change', e=>{
+  const path = e.target.dataset && e.target.dataset.img; if(!path || !e.target.files[0]) return;
+  collect();
+  const im = new Image();
+  im.onload = ()=>{ const M=1400, k=Math.min(1, M/Math.max(im.width,im.height)); const c=document.createElement('canvas');
+    c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height);
+    setP(path, c.toDataURL('image/jpeg',.88)); URL.revokeObjectURL(im.src); mark(); render(); };
+  im.onerror = ()=>status('That file could not be read as an image. Try a JPG or PNG.');
+  im.src = URL.createObjectURL(e.target.files[0]);
+});
+window.addEventListener('hashchange', ()=>{ if(editing) collect(); render(); window.scrollTo(0,0); });
+window.addEventListener('beforeunload', e=>{ if(editing && dirty){ e.preventDefault(); e.returnValue=''; } });
+
+function openLb(src, cap){
+  const d=document.createElement('div'); d.className='lb'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Enlarged image');
+  d.innerHTML=`<figure><img src="${esc(src)}" alt="${esc(cap)}"><figcaption>${esc(cap)} · click or press Esc to close</figcaption></figure>`;
+  d.addEventListener('click',()=>d.remove()); document.body.appendChild(d);
+}
+
+render();
+(function hook(n){
+  if (window.claude && window.claude.use) window.claude.use('artifact').then(ns=>{ if(ns){ art=ns; if(!editing) render(); } }).catch(()=>{});
+  else if (n<40) setTimeout(()=>hook(n+1),250);
+})(0);
+})();
+</script>
+</body>
+</html>
