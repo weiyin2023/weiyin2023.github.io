@@ -101,12 +101,21 @@ ul.honors .ho{color:var(--muted);font-size:15px;grid-column:1}
 .figs{display:grid;gap:20px}
 figure.fig{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
 figure.fig figcaption{font-size:13.5px;font-weight:600;color:var(--ink);margin:0 0 8px}
-figure.fig img{display:block;width:100%;height:auto;border-radius:4px;background:#fff;cursor:zoom-in}
+figure.fig img{display:block;width:var(--imgw,100%);margin:0 auto;height:auto;border-radius:4px;background:#fff;cursor:zoom-in}
+.research-first{padding-top:28px}
 .area-num{font-family:var(--mono);font-size:13px;color:var(--accent);margin:0 0 4px}
 @media (max-width:860px){.area{grid-template-columns:1fr;gap:20px}}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
 .toc a{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--surface)}
 .toc a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Research overview */
+.ov-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
+.ov-grid .ov-fig{justify-self:center}
+.capsub{font-weight:400;color:var(--muted)}
+.ov-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ov-fig img{display:block;width:100%;height:auto;cursor:zoom-in}
+@media (max-width:860px){.ov-grid{grid-template-columns:1fr;gap:20px} .ov-fig{max-width:460px}}
 
 /* Publications */
 .pubhead{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -286,6 +295,20 @@ select.topic{width:auto;font-family:var(--body)}
   ],
   "areas": [
    {
+    "title": "Autonomous advanced electrolytes design",
+    "figures": [
+     {
+      "caption": "Liquid handling system",
+      "src": "img/liquid-handling-system.jpg"
+     }
+    ],
+    "paragraphs": [
+     "The desire for lighter and more powerful batteries promotes the development of metallic anodes and high voltage cathodes. However, their poor compatibility with the commercial electrolytes results in unsatisfied reversibility and severe safety concerns, hindering their practical applications.",
+     "Superior reversibility in rechargeable metal batteries depends on molecular features of the electrolyte components, and electro-mechano-chemical properties of interfacial passivating layer formed atop the electrodes. Here, I propose a collocated molecule generation and descriptor prediction protocol, coupled with an autonomous liquid handling platform and *in operando* transparent cells enabling efficient screening and systematical design of multinary electrolytes. Therefore, my system can reduce the labor and development time by 90%, and lower the cost by 80%.",
+     "I am interested in the electrolytes design for the other systems."
+    ]
+   },
+   {
     "title": "Spent battery recycling",
     "figures": [
      {
@@ -304,33 +327,19 @@ select.topic{width:auto;font-family:var(--body)}
     ]
    },
    {
-    "title": "Autonomous advanced electrolytes design",
-    "figures": [
-     {
-      "caption": "Liquid handling system",
-      "src": "img/liquid-handling-system.jpg"
-     }
-    ],
-    "paragraphs": [
-     "The desire for lighter and more powerful batteries promotes the development of metallic anodes and high voltage cathodes. However, their poor compatibility with the commercial electrolytes results in unsatisfied reversibility and severe safety concerns, hindering their practical applications.",
-     "Superior reversibility in rechargeable metal batteries depends on molecular features of the electrolyte components, and electro-mechano-chemical properties of interfacial passivating layer formed atop the electrodes. Here, I propose a collocated molecule generation and descriptor prediction protocol, coupled with an autonomous liquid handling platform and *in operando* transparent cells enabling efficient screening and systematical design of multinary electrolytes. Therefore, my system can reduce the labor and development time by 90%, and lower the cost by 80%.",
-     "I am interested in the electrolytes design for the other systems."
-    ]
-   },
-   {
     "title": "Energy materials synthesis",
     "figures": [
      {
-      "caption": "Flash Joule heating",
-      "src": "img/flash-joule-heating.jpg"
-     },
-     {
-      "caption": "Laser-induced method",
+      "caption": "Photochemical method (Pulsed laser treatment)",
       "src": "img/laser-induced-method.jpg"
      },
      {
-      "caption": "Surface sanding",
+      "caption": "Mechanochemical method (Surface sanding treatment)",
       "src": "img/surface-sanding.jpg"
+     },
+     {
+      "caption": "Electrothermal chemistry (Flash Joule heating method)",
+      "src": "img/flash-joule-heating.jpg"
      }
     ],
     "paragraphs": [
@@ -338,9 +347,15 @@ select.topic{width:auto;font-family:var(--body)}
      "Flash Joule heating (FJH) uses pulsed current discharge to rapidly heat materials directly to the desired temperature. It offers ultrahigh temperature capability (>3,000 °C), rapid heating and cooling rates (>100 °C per second), short processing durations (milliseconds to seconds), and high energy efficiency (approaching ~100%).",
      "To date, a variety of carbon-based and functional inorganic materials have been synthesized using FJH from both virgin and waste feedstocks. Potential applications of these materials include, but are not limited to, efficient electro-catalysts, additives for polymers and cement, remediation of persistent chemicals such as per- and polyfluoroalkyl substances (PFAS), and high-performance electrode materials.",
      "I am interested in the other novel material synthesis techniques, including laser-induced strategy, plasma under the controlled atmosphere, high energy ball milling and sanding method."
-    ]
+    ],
+    "imageSize": 90
    }
-  ]
+  ],
+  "overviewFigure": {
+   "src": "img/research-overview.png",
+   "caption": "Materials chemistry, machine learning, multimodal characterization and in-situ electrochemistry for rational chemical loops design",
+   "size": 70
+  }
  },
  "publications": {
   "title": "Publications",
@@ -489,6 +504,11 @@ select.topic{width:auto;font-family:var(--body)}
   "title": "Events",
   "items": [
    {
+    "date": "October 6, 2026",
+    "text": "Dr. Chen attended the **MIT x GEV Alliance Research Project Event** and gave a poster presentation on \"*AI for Materials Discovery and Processing*\".",
+    "image": ""
+   },
+   {
     "date": "December 5, 2025",
     "text": "Dr. Chen attended **3rd KAIST-MIT Future Energy Initiative Symposium** in Cambridge, and gave an oral presentation \"*Hybrid Solvating Electrolytes for Practical Metal Batteries*\".",
     "image": "img/event-kaist-mit.jpg"
@@ -560,7 +580,11 @@ select.topic{width:auto;font-family:var(--body)}
    }
   ]
  },
- "footer": "© 2025 by Weiyin Chen, PhD."
+ "footer": "© 2025 by Weiyin Chen, PhD.",
+ "counter": {
+  "label": "visitors",
+  "startFrom": 953
+ }
 }
 </script>
 <script id="main" data-own>
@@ -570,8 +594,12 @@ const SHELL = document.documentElement.cloneNode(true);
 let state = JSON.parse(document.getElementById('content').textContent);
 let saved = JSON.stringify(state);
 let editing = false, art = null, dirty = false;
+// Local mode: the editor appears only when this file is opened from your own computer (file://).
+// On the published website there is no edit button and nothing can be saved.
+const LOCAL = location.protocol === 'file:';
+let fileHandle = null;
 const VIEWS = [['home','Home'],['about','About'],['research','Research'],['publications','Publications'],['events','Events'],['contact','Contact']];
-const TOPICS = {elec:'Electrolytes & interfaces', recy:'Recycling', syn:'Materials synthesis'};
+const TOPICS = {elec:'Electrolytes & interfaces', recy:'Materials circularity', syn:'Materials synthesis'};
 const pf = {q:'', topic:'all', press:false};
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -581,6 +609,8 @@ function md(s){
     .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
     .replace(/\*([^*]+)\*/g,'<i>$1</i>');
 }
+// A caption ending in "(…)" shows the bracketed part on its own line.
+const capFmt = s => md(s).replace(/\s*(\([^()]*\))\s*$/, '<br><span class="capsub">$1</span>');
 const authorsFmt = s => esc(s).replace(/(Chen, W\.[#*]*)/g,'<b>$1</b>');
 const safeUrl = u => /^(https?:\/\/|mailto:)/i.test(u || '') ? u : '';
 const imgSrc = u => /^(img\/[\w.-]+|data:image\/)/.test(u || '') ? u : '';
@@ -642,13 +672,14 @@ function vAbout(){
 function vResearch(){
   const r = state.research;
   return `<h1>${T('research.title')}</h1>
-    ${editing?'':`<nav class="toc" aria-label="Research areas">${r.areas.map((x,i)=>`<a href="#research" data-jump="area-${i}">${esc(x.title)}</a>`).join('')}</nav>`}
-    <section class="block" style="padding-top:32px"><h2>${T('research.overviewTitle')}</h2>
-      <div class="prose">${r.overview.map((p,i)=>`${T('research.overview.'+i,'p')}${editing?DEL('research.overview',i,'Remove paragraph'):''}`).join('')}</div>${ROW(ADD('research.overview','Add paragraph'))}</section>
+    <section class="block" style="padding-top:32px;padding-bottom:20px"><h2>${T('research.overviewTitle')}</h2>
+      <div class="ov-grid"><div><div class="prose">${r.overview.map((p,i)=>`${T('research.overview.'+i,'p')}${editing?DEL('research.overview',i,'Remove paragraph'):''}`).join('')}</div>${ROW(ADD('research.overview','Add paragraph'))}</div>
+      <figure class="ov-fig" style="width:${Math.max(30,Math.min(100,+((r.overviewFigure||{}).size)||100))}%">${IMG('research.overviewFigure.src', (r.overviewFigure||{}).caption||'Research overview')}</figure></div>
+      ${editing?'':`<nav class="toc" aria-label="Research areas" style="margin-top:28px">${r.areas.map((x,i)=>`<a href="#research" data-jump="area-${i}">${esc(x.title)}</a>`).join('')}</nav>`}</section>
     ${r.areas.map((ar,i)=>`<section class="block" id="area-${i}">
       <p class="area-num">${String(i+1).padStart(2,'0')}</p><h2>${T(`research.areas.${i}.title`)}</h2>
       <div class="area">
-        <div class="figs">${ar.figures.map((f,j)=>`<figure class="fig">${T(`research.areas.${i}.figures.${j}.caption`,'figcaption')}${IMG(`research.areas.${i}.figures.${j}.src`, f.caption)}${ROW(UP(`research.areas.${i}.figures`,j),DEL(`research.areas.${i}.figures`,j,'Remove figure'))}</figure>`).join('')}${ROW(ADD(`research.areas.${i}.figures`,'Add figure'))}</div>
+        <div class="figs"${ar.imageSize?` style="--imgw:${Math.max(30,Math.min(100,+ar.imageSize||100))}%"`:''}>${ar.figures.map((f,j)=>`<figure class="fig">${editing?T(`research.areas.${i}.figures.${j}.caption`,'figcaption'):`<figcaption>${capFmt(f.caption)}</figcaption>`}${IMG(`research.areas.${i}.figures.${j}.src`, f.caption)}${ROW(UP(`research.areas.${i}.figures`,j),DEL(`research.areas.${i}.figures`,j,'Remove figure'))}</figure>`).join('')}${ROW(ADD(`research.areas.${i}.figures`,'Add figure'))}</div>
         <div class="prose">${ar.paragraphs.map((p,j)=>`${T(`research.areas.${i}.paragraphs.${j}`,'p')}${editing?DEL(`research.areas.${i}.paragraphs`,j,'Remove paragraph'):''}`).join('')}${ROW(ADD(`research.areas.${i}.paragraphs`,'Add paragraph'))}</div>
       </div>${ROW(UP('research.areas',i),DEL('research.areas',i,'Remove this research area'))}</section>`).join('')}
     ${ROW(ADD('research.areas','Add research area'))}`;
@@ -684,8 +715,7 @@ function vPublications(){
     ${editing?ROW(ADD('publications.items','Add publication at top')):`<div class="pubtools" role="search">
       <label for="pq" class="fl" style="position:absolute;left:-9999px">Search publications</label>
       <input type="search" id="pq" placeholder="Search title, author, journal or year" value="${esc(pf.q)}">
-      <div class="chips" role="group" aria-label="Filter by topic">${[['all','All'],...Object.entries(TOPICS)].map(([k,v])=>`<button type="button" class="chip" data-topic="${k}" aria-pressed="${pf.topic===k}">${esc(v)}</button>`).join('')}
-        <button type="button" class="chip" data-press="1" aria-pressed="${pf.press}">With press coverage</button></div></div>`}
+      <div class="chips" role="group" aria-label="Filter by topic">${[['all','All'],...Object.entries(TOPICS)].map(([k,v])=>`<button type="button" class="chip" data-topic="${k}" aria-pressed="${pf.topic===k}">${esc(v)}</button>`).join('')}</div></div>`}
     <p class="count" id="pcount" aria-live="polite">${editing?`${list.n} publications`:`Showing ${list.shown} of ${list.n}`}</p>
     <ol class="pubs" id="publist">${list.rows}</ol>`;
 }
@@ -702,19 +732,61 @@ function vContact(){
       `<li>${A(it.url, T(`contact.groups.${i}.items.${j}.label`))}${U(`contact.groups.${i}.items.${j}.url`,'Link')}${ROW(DEL(`contact.groups.${i}.items`,j))}</li>`).join('')}</ul>${ROW(ADD(`contact.groups.${i}.items`,'Add link'),DEL('contact.groups',i,'Remove group'))}`).join('')}
       ${ROW(ADD('contact.groups','Add resource group'))}</div></div>`;
 }
+/* ---------- Visitor counter (hits.sh) ----------
+   Counts once per page load on the live website only; not on your computer or in the Claude preview. */
+let counterImg = null;
+function mountCounter(){
+  const slot = document.getElementById('hits-slot'); if (!slot) return;
+  const live = /^https?:$/.test(location.protocol) && !/claude\.ai|claudeusercontent|localhost|127\.0\.0\.1/.test(location.hostname);
+  if (!live) return;
+  if (!counterImg){
+    const c = state.counter || {}, q = new URLSearchParams({label: c.label || 'visitors', color: 'a31f34', labelColor: '5f5a5c', style: 'flat-square'});
+    if (+c.startFrom > 0) q.set('extraCount', String(+c.startFrom));
+    counterImg = document.createElement('img');
+    counterImg.src = `https://hits.sh/${location.host}${location.pathname.replace(/index\.html?$/,'').replace(/\/$/,'')}.svg?${q}`;
+    counterImg.alt = 'Visitor count'; counterImg.height = 20; counterImg.style.verticalAlign = 'middle';
+  }
+  slot.appendChild(counterImg);
+}
+
+/* ---------- Saving on your computer ---------- */
+function download(html){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html'})); a.download='index.html';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+async function localSave(btn){
+  const html = buildDocument(); let how = '';
+  btn.disabled = true; status('Saving…');
+  try {
+    if (window.showSaveFilePicker){
+      if (!fileHandle) fileHandle = await window.showSaveFilePicker({suggestedName:'index.html', types:[{description:'Web page', accept:{'text/html':['.html']}}]});
+      const w = await fileHandle.createWritable(); await w.write(html); await w.close();
+      how = 'Saved to ' + fileHandle.name + ' in your folder.';
+    } else { download(html); how = 'Downloaded a new index.html. Move it into your website folder, replacing the old one.'; }
+  } catch(err){
+    btn.disabled = false;
+    if (err && err.name === 'AbortError'){ status('Not saved. Choose your website folder’s index.html to save.'); return; }
+    download(html); how = 'Downloaded a new index.html. Move it into your website folder, replacing the old one.';
+  }
+  saved = JSON.stringify(state); dirty = false; editing = false; render();
+  toast(how + ' Upload it to GitHub when you are ready to publish.');
+}
+function toast(m){ const t=document.createElement('div'); t.className='bar'; t.innerHTML=`<span class="status" role="status">${esc(m)}</span>`; t.style.bottom='64px'; document.body.appendChild(t); setTimeout(()=>t.remove(),9000); }
+
 const RENDER = {home:vHome, about:vAbout, research:vResearch, publications:vPublications, events:vEvents, contact:vContact};
 
 function render(){
   const v = view();
   const nav = `<header class="top"><div class="wrap"><a class="brand" href="#home">${esc(state.name)}</a><nav aria-label="Pages"><ul>${VIEWS.map(([k,l])=>`<li><a href="#${k}"${k===v?' aria-current="page"':''}>${l}</a></li>`).join('')}</ul></nav></div></header>`;
-  const banner = editing ? `<div class="banner"><div class="wrap"><b>Editing ${esc(VIEWS.find(x=>x[0]===v)[1])}.</b> Click any outlined text to change it, and switch tabs to edit other pages. Nothing is saved for visitors until you press <b>Save &amp; publish</b>.</div></div>` : '';
+  const banner = editing ? `<div class="banner"><div class="wrap"><b>Editing ${esc(VIEWS.find(x=>x[0]===v)[1])}.</b> Click any outlined text to change it, and switch tabs to edit other pages. ${LOCAL&&!art?'Press <b>Save to my folder</b> to keep changes. The website changes only when you upload index.html to GitHub.':'Nothing is saved for visitors until you press <b>Save &amp; publish</b>.'}</div></div>` : '';
   const L = state.links;
-  const footer = `<footer><div class="wrap">${T('footer')}<span class="soc">${A(L.linkedin,'LinkedIn')}${A(L.scholar,'Google Scholar')}</span></div></footer>`;
-  const bar = !art ? '' : editing
-    ? `<div class="bar"><span class="status" id="status" role="status">${dirty?'Unsaved changes':'No changes yet'}</span><button type="button" data-act="cancel">Discard changes</button><button type="button" class="go" data-act="save">Save &amp; publish</button></div>`
+  const footer = `<footer><div class="wrap">${T('footer')}<span class="soc">${A(L.linkedin,'LinkedIn')}${A(L.scholar,'Google Scholar')}<span id="hits-slot"></span></span></div></footer>`;
+  const bar = !(art||LOCAL) ? '' : editing
+    ? `<div class="bar"><span class="status" id="status" role="status">${dirty?'Unsaved changes':'No changes yet'}</span><button type="button" data-act="cancel">Discard changes</button><button type="button" class="go" data-act="save">${LOCAL&&!art?'Save to my folder':'Save &amp; publish'}</button></div>`
     : `<div class="bar"><button type="button" data-act="edit">Edit page</button></div>`;
   document.getElementById('app').innerHTML = nav + banner + `<main class="wrap" id="main-c">${RENDER[v]()}</main>` + footer + bar;
   document.body.classList.toggle('editing', editing);
+  mountCounter();
   document.title = (v==='home' ? '' : VIEWS.find(x=>x[0]===v)[1] + ' | ') + 'Weiyin Chen, Ph.D.';
 }
 function refreshPubs(){
@@ -774,6 +846,7 @@ document.addEventListener('click', async e=>{
   else if (act==='save'){
     collect();
     if (JSON.stringify(state)===saved){ editing=false; dirty=false; render(); return; }
+    if (!art && LOCAL){ await localSave(b); return; }
     b.disabled=true; status('Publishing…');
     try { await art.publish(buildDocument()); saved=JSON.stringify(state); dirty=false; status('Published. Reloading…'); }
     catch(err){
