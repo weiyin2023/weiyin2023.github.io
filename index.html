@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
-<head data-own>
-<meta charset="utf-8" data-own>
-<meta name="viewport" content="width=device-width, initial-scale=1" data-own>
-<title data-own>Weiyin Chen, Ph.D.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" data-own>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-own>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" data-own>
-<style data-own>
+<html lang="en"><head data-own="">
+<meta charset="utf-8" data-own="">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-own="">
+<title data-own="">Weiyin Chen, Ph.D.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-own="">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" data-own="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" data-own="">
+<style data-own="">
 /* Layout idea: Weiyin's six original pages as tabs, set in a quiet left-aligned academic column.
    MIT cardinal red as the single accent; research figures sit beside the text they illustrate. */
 :root{
@@ -138,6 +137,9 @@ a.pt:hover{color:var(--accent);text-decoration:underline}
 .pp{font-size:13.5px;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pp .lbl{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:4px}
 .ptag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:1px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;font-weight:400;vertical-align:2px}
+.topicset{border:0;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px}
+.topicset legend{width:100%;margin:0 0 2px}
+.ptag + .ptag{margin-left:4px}
 .empty{padding:20px 0;color:var(--muted)}
 
 /* Events */
@@ -190,8 +192,8 @@ select.topic{width:auto;font-family:var(--body)}
 </style>
 </head>
 <body>
-<div id="app" data-own></div>
-<script type="application/json" id="content" data-own>
+<div id="app" data-own=""></div>
+<script type="application/json" id="content" data-own="">
 {
  "name": "Weiyin Chen, Ph.D.",
  "links": {
@@ -367,10 +369,13 @@ select.topic{width:auto;font-family:var(--body)}
     "title": "Small Congeneric Solvents for Practical Sodium Metal Batteries",
     "url": "https://doi.org/10.1016/j.joule.2026.102585",
     "authors": "Chen, W.#; Hsu, C. -W.#; Kilgallon, L. J.#; Kim, S. Y.#; Lim, H.; Niu, Y.; Phong, J. K.; Ko, K.; Kwon, C.; Lancaster, T.; Liu, V. Y.; Huang, Y.; Zhang, Z.; Johnson, J. A.*; Li, J.*",
-    "cite": "*Joule* 2027, 11,102585.",
+    "cite": "*Joule* 2027, 11, 102585.",
     "year": "2027",
-    "press": "[MIT news](https://news.mit.edu/2026/solving-solvent-problem-sodium-metal-batteries-0804) | [NSE news](https://nse.mit.edu/solving-the-solvent-problem/)",
-    "topic": "elec"
+    "press": "[MIT news](https://news.mit.edu/2026/solving-solvent-problem-sodium-metal-batteries-0804) | [NSE news](https://nse.mit.edu/solving-the-solvent-problem/) | [MIT Climate Portal](https://climate.mit.edu/posts/solving-solvent-problem)",
+    "topics": [
+     "ai",
+     "elec"
+    ]
    },
    {
     "title": "Ultrafast Synthesis of Bi–Sr–Ca–Cu–O Superconductor within Seconds via Thermal Shock",
@@ -379,7 +384,9 @@ select.topic{width:auto;font-family:var(--body)}
     "cite": "*Scr. Mater.* 2026, 284, 117482.",
     "year": "2026",
     "press": "[Research Cloud](https://mp.weixin.qq.com/s/Tsp-wNB_OG4AkVvgLkCP3g) (Chinese)",
-    "topic": "syn"
+    "topics": [
+     "syn"
+    ]
    },
    {
     "title": "Hybrid Solvating Electrolytes for Practical Sodium Metal Batteries",
@@ -388,7 +395,10 @@ select.topic{width:auto;font-family:var(--body)}
     "cite": "*Joule* 2025, 9, 101811.",
     "year": "2025",
     "press": "[Cell Press](https://mp.weixin.qq.com/s/Md-VR8qWA2HZTj4l--216g) (Chinese) | [Mat+](https://mp.weixin.qq.com/s/CKHFmWnIvDD8wR3v_-v7mw) (Chinese)",
-    "topic": "elec"
+    "topics": [
+     "ai",
+     "elec"
+    ]
    },
    {
     "title": "Nondestructive Flash Cathode Recycling",
@@ -396,8 +406,10 @@ select.topic{width:auto;font-family:var(--body)}
     "authors": "Chen, W.#; Cheng, Y.#; Chen, J.#; Bets, K. V.; Salvatierra, R. V.; Ge, C.; Li, J. T.; Luong, D. X.; Kittrell, C.; Wang, Z.; McHugh, E. A.; Gao, G.; Deng, B.; Han, Y.; Yakobson, B. I.*; Tour, J. M.*",
     "cite": "*Nat. Commun.* 2024, 15, 6250.",
     "year": "2024",
-    "press": "[EurekAlert!](https://www.eurekalert.org/news-releases/1052498)",
-    "topic": "recy"
+    "press": "[Rice News](https://news.rice.edu/news/2024/rice-researchers-develop-innovative-battery-recycling-method) | [ScienceDaily](https://www.sciencedaily.com/releases/2024/07/240724171602.htm) | [Tech Xplore](https://techxplore.com/news/2024-07-nondestructive-cathode-recycling-method-magnetic.html) | [EurekAlert!](https://www.eurekalert.org/news-releases/1052498)",
+    "topics": [
+     "recy"
+    ]
    },
    {
     "title": "Battery Metals Recycling by Flash Joule Heating",
@@ -405,8 +417,10 @@ select.topic{width:auto;font-family:var(--body)}
     "authors": "Chen, W.#; Chen, J.#; Bets, K. V.; Salvatierra, R. V.; Wyss, K. M.; Gao, G.; Choi, C. H.; Deng, B.; Wang, X.; Li, J. T.; Kittrell, C.; La, N.; Eddy, L.; Scotland, P.; Cheng, Y.; Xu, S.; Li, B.; Tomson, M. B.; Han, Y.; Yakobson, B. I.*; Tour, J. M.*",
     "cite": "*Sci. Adv.* 2023, 9, eadh5131.",
     "year": "2023",
-    "press": "[DeepTech](https://mp.weixin.qq.com/s/ZlHt_RmqSRZ2CSHSGMGtBg) (Chinese) | [Physics World](https://physicsworld.com/a/flash-heating-technique-extracts-valuable-metals-from-battery-waste-quickly-and-cheaply/)",
-    "topic": "recy"
+    "press": "[DeepTech](https://mp.weixin.qq.com/s/ZlHt_RmqSRZ2CSHSGMGtBg) (Chinese) | [Rice News](https://news.rice.edu/news/2023/its-easier-get-valuable-metals-battery-waste-if-you-flash-it) | [Physics World](https://physicsworld.com/a/flash-heating-technique-extracts-valuable-metals-from-battery-waste-quickly-and-cheaply/)",
+    "topics": [
+     "recy"
+    ]
    },
    {
     "title": "Flash Recycling of Graphite Anodes",
@@ -414,8 +428,10 @@ select.topic{width:auto;font-family:var(--body)}
     "authors": "Chen, W.; Salvatierra, R. V.; Li, J. T.; Kittrell, C.; Beckham, J. L.; Wyss, K. M.; La, N.; Savas, P. E.; Ge, C.; Advincula, P. A.; Scotland, P.; Eddy, L.; Deng, B.; Yuan, Z.; Tour, J. M.*",
     "cite": "*Adv. Mater.* 2023, 35, 202207303.",
     "year": "2023",
-    "press": "[Chemical & Engineering News](https://cen.acs.org/environment/recycling/Battery-anodes-recycled-flash/100/web/2022/12)",
-    "topic": "recy"
+    "press": "[Chemical & Engineering News](https://cen.acs.org/environment/recycling/Battery-anodes-recycled-flash/100/web/2022/12) | [Rice News](https://news.rice.edu/news/2022/rice-flashes-new-life-lithium-ion-anodes) | [EurekAlert!](https://www.eurekalert.org/news-releases/974198) | [ScienceDaily](https://www.sciencedaily.com/releases/2022/12/221212140546.htm)",
+    "topics": [
+     "recy"
+    ]
    },
    {
     "title": "Turbostratic Boron-Carbon-Nitrogen and Boron-Nitride by Flash Joule Heating",
@@ -423,8 +439,10 @@ select.topic{width:auto;font-family:var(--body)}
     "authors": "Chen, W.; Li, J. T.; Ge, C.; Yuan, Z.; Algozeeb, W. A.; Advincula, P. A.; Gao, G.; Chen, J.; Ling, K.; Choi, C. H.; McHugh, E. A.; Wyss, K. M.; Luong, D. X.; Wang, Z.; Han, Y.; Tour, J. M.*",
     "cite": "*Adv. Mater.* 2022, 34, 2202666.",
     "year": "2022",
-    "press": "",
-    "topic": "syn"
+    "press": "[Rice News](https://news.rice.edu/news/2022/flashing-creates-hard-get-2d-boron-nitride) | [EurekAlert!](https://www.eurekalert.org/news-releases/958488) | [ScienceDaily](https://sciencedaily.com/releases/2022/07/220711163207.htm)",
+    "topics": [
+     "syn"
+    ]
    },
    {
     "title": "Brushed Metals for Rechargeable Metal Batteries",
@@ -432,8 +450,10 @@ select.topic{width:auto;font-family:var(--body)}
     "authors": "Chen, W.; Salvatierra, R. V.; Li, J. T.; Luong, D. X.; Beckham, J. L.; Li, V. D.; La, N.; Xu, J.; Tour, J. M.*",
     "cite": "*Adv. Mater.* 2022, 34, 2202668.",
     "year": "2022",
-    "press": "",
-    "topic": "elec"
+    "press": "[Rice News](https://news.rice.edu/news/2022/brushing-thin-films-electrodes-preserves-batteries) | [EurekAlert!](https://eurekalert.org/news-releases/962512) | [ScienceDaily](https://sciencedaily.com/releases/2022/08/220822145200.htm)",
+    "topics": [
+     "elec"
+    ]
    },
    {
     "title": "Laser-Induced Silicon Oxide for Anode-Free Lithium Metal Batteries",
@@ -441,8 +461,10 @@ select.topic{width:auto;font-family:var(--body)}
     "authors": "Chen, W.; Salvatierra, R. V.; Ren, M.; Chen, J.; Stanford, M. G.; Tour, J. M.*",
     "cite": "*Adv. Mater.* 2020, 32, 2002850.",
     "year": "2020",
-    "press": "",
-    "topic": "elec"
+    "press": "[Rice News](https://news.rice.edu/news/2020/tale-tape-sticky-bits-make-better-batteries) | [ScienceDaily](https://www.sciencedaily.com/releases/2020/07/200714121746.htm) | [Design News](https://www.designnews.com/materials/common-adhesive-tape-used-build-better-battery)",
+    "topics": [
+     "elec"
+    ]
    },
    {
     "title": "Heteroatom-Doped Flash Graphene",
@@ -450,8 +472,10 @@ select.topic{width:auto;font-family:var(--body)}
     "authors": "Chen, W.#; Ge, C.#; Li, J. T.; Beckham, J. L.; Yuan, Z.; Wyss, K. M.; Advincula, P. A.; Eddy, L.; Kittrell, C.; Chen, J.; Luong, D. X.; Tour, J. M.*",
     "cite": "*ACS Nano* 2022, 16, 6646-6656.",
     "year": "2022",
-    "press": "",
-    "topic": "syn"
+    "press": "[Rice News](https://news.rice.edu/news/2022/graphene-gets-enhanced-flashing) | [Phys.org](https://phys.org/news/2022-03-graphene.html) | [ScienceDaily](https://www.sciencedaily.com/releases/2022/03/220331151538.htm)",
+    "topics": [
+     "syn"
+    ]
    },
    {
     "title": "Millisecond Conversion of Metastable 2D Materials by Flash Joule Heating",
@@ -459,8 +483,10 @@ select.topic{width:auto;font-family:var(--body)}
     "authors": "Chen, W.; Wang, Z.; Bets, K. V.; Luong, D. X.; Ren, M.; Stanford, M. G.; McHugh, E. A.; Algozeeb, W. A.; Guo, H.; Gao, G.; Deng. B.; Chen, J.; Li, J. T.; Carsten, W. T.; Yakobson, B. I.*; Tour, J. M.*",
     "cite": "*ACS Nano* 2021, 15, 1282-1290.",
     "year": "2021",
-    "press": "[MRS Bulletin](https://link.springer.com/article/10.1557/s43577-021-00085-5)",
-    "topic": "syn"
+    "press": "[Rice News](https://news.rice.edu/news/2021/rice-flashes-new-2d-materials) | [MRS Bulletin](https://link.springer.com/article/10.1557/s43577-021-00085-5)",
+    "topics": [
+     "syn"
+    ]
    },
    {
     "title": "Ultrafast and Controllable Phase Evolution by Flash Joule Heating",
@@ -468,8 +494,10 @@ select.topic{width:auto;font-family:var(--body)}
     "authors": "Chen, W.; Li, J. T.; Wang, Z.; Algozeeb, W. A.; Luong, D. X.; Kittrell, C.; McHugh, E. A.; Advincula, P. A.; Wyss, K. M.; Beckham, J. L.; Stanford, M. G.; Jiang, B.; Tour, J. M.*",
     "cite": "*ACS Nano* 2021, 15, 11158-11167.",
     "year": "2021",
-    "press": "",
-    "topic": "syn"
+    "press": "[ScienceDaily](https://sciencedaily.com/releases/2021/06/210621160535.htm) | [Phys.org](https://phys.org/news/2021-06-nanodiamonds-phase-team.html)",
+    "topics": [
+     "syn"
+    ]
    },
    {
     "title": "Robust Superhydrophobic Surfaces via Sand-In Method",
@@ -477,8 +505,10 @@ select.topic{width:auto;font-family:var(--body)}
     "authors": "Chen, W.#; Wang, W.#; Luong, D. X.#; Li, J. T.; Granja, V.; Advincula, P. A.; Ge, C.; Chyan, Y.; Yang, K.; Algozeeb, W. A.; Higgs III, C. F.*; Tour, J. M.*",
     "cite": "*ACS Appl. Mater. Interfaces* 2022, 14, 35053-35063.",
     "year": "2022",
-    "press": "[Physics World](https://physicsworld.com/a/simple-sanding-technique-makes-superhydrophobic-surfaces/?alm_mvr=0) | [Materials Today](https://www.materialstoday.com/surface-science/news/making-surfaces-waterrepellent-with-sandpaper/) | [Nano Werk](https://www.nanowerk.com/nanotechnology-news2/newsid=61226.php)",
-    "topic": "syn"
+    "press": "[Physics World](https://physicsworld.com/a/simple-sanding-technique-makes-superhydrophobic-surfaces/?alm_mvr=0) | [Materials Today](https://www.materialstoday.com/surface-science/news/making-surfaces-waterrepellent-with-sandpaper/) | [Nano Werk](https://www.nanowerk.com/nanotechnology-news2/newsid=61226.php) | [Rice News](https://news.rice.edu/news/2022/water-cant-touch-sanded-powdered-surface) | [ScienceDaily](https://www.sciencedaily.com/releases/2022/08/220804130650.htm)",
+    "topics": [
+     "syn"
+    ]
    },
    {
     "title": "Laser-Induced Glassy Carbon Nanofiber Trees",
@@ -487,7 +517,9 @@ select.topic{width:auto;font-family:var(--body)}
     "cite": "*Carbon* 2023, 215, 118494.",
     "year": "2023",
     "press": "",
-    "topic": "syn"
+    "topics": [
+     "syn"
+    ]
    },
    {
     "title": "Crystal-Field Tuning of Photoluminescence in Two-Dimensional Materials with Embedded Lanthanide Ions",
@@ -496,7 +528,9 @@ select.topic{width:auto;font-family:var(--body)}
     "cite": "*Angew. Chem. Int. Ed.* 2018, 57, 755-759.",
     "year": "2018",
     "press": "",
-    "topic": "syn"
+    "topics": [
+     "syn"
+    ]
    }
   ]
  },
@@ -602,7 +636,7 @@ select.topic{width:auto;font-family:var(--body)}
  }
 }
 </script>
-<script id="main" data-own>
+<script id="main" data-own="">
 (function(){
 'use strict';
 const SHELL = document.documentElement.cloneNode(true);
@@ -614,8 +648,9 @@ let editing = false, art = null, dirty = false;
 const LOCAL = location.protocol === 'file:';
 let fileHandle = null;
 const VIEWS = [['home','Home'],['about','About'],['research','Research'],['publications','Publications'],['events','Events'],['contact','Contact']];
-const TOPICS = {elec:'Electrolytes & interfaces', recy:'Materials circularity', syn:'Materials synthesis'};
+const TOPICS = {ai:'AI-guided research', elec:'Electrolytes & interfaces', recy:'Materials circularity', syn:'Materials synthesis'};
 const pf = {q:'', topic:'all', press:false};
+const topicsOf = p => Array.isArray(p.topics) ? p.topics : (p.topic ? [p.topic] : []);
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function md(s){
@@ -701,7 +736,7 @@ function vResearch(){
 }
 function pubVisible(p){
   if (editing) return true;
-  if (pf.topic!=='all' && p.topic!==pf.topic) return false;
+  if (pf.topic!=='all' && !topicsOf(p).includes(pf.topic)) return false;
   if (pf.press && !p.press) return false;
   if (pf.q){ const hay=(p.title+' '+p.authors+' '+p.cite+' '+p.year).toLowerCase(); if(!pf.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w))) return false; }
   return true;
@@ -711,11 +746,11 @@ function pubList(){
   const rows = P.map((p,i)=>{ if(!pubVisible(p)) return '';
     const b = `publications.items.${i}`;
     return `<li><span class="pn">${n-i}.</span><div>
-      ${A(p.url, T(b+'.title'), 'pt')}${editing?'':`<span class="ptag">${esc(TOPICS[p.topic]||'')}</span>`}
+      ${A(p.url, T(b+'.title'), 'pt')}${editing?'':topicsOf(p).map(k=>`<span class="ptag">${esc(TOPICS[k]||'')}</span>`).join('')}
       ${T(b+'.authors','p','pa','authors')}
       ${T(b+'.cite','p','pc')}
       ${p.press||editing?`<p class="pp"><span class="lbl">Highlighted Press</span>${T(b+'.press')}</p>`:''}
-      ${editing?`${U(b+'.url','Paper link')}<label class="fl">Topic <select class="topic" data-path="${b}.topic" id="t-${i}">${Object.entries(TOPICS).map(([k,v])=>`<option value="${k}"${p.topic===k?' selected':''}>${esc(v)}</option>`).join('')}</select></label><label class="fl">Year (used by search)<input class="url" style="max-width:120px" data-path="${b}.year" value="${esc(p.year)}" id="y-${i}"></label>${ROW(UP('publications.items',i),DEL('publications.items',i,'Remove publication'))}`:''}
+      ${editing?`${U(b+'.url','Paper link')}<fieldset class="topicset"><legend class="fl">Topics (tick all that apply)</legend>${Object.entries(TOPICS).map(([k,v])=>`<label><input type="checkbox" data-topics="${b}" value="${k}" id="t-${i}-${k}"${topicsOf(p).includes(k)?' checked':''}> ${esc(v)}</label>`).join('')}</fieldset><label class="fl">Year (used by search)<input class="url" style="max-width:120px" data-path="${b}.year" value="${esc(p.year)}" id="y-${i}"></label>${ROW(UP('publications.items',i),DEL('publications.items',i,'Remove publication'))}`:''}
     </div></li>`; }).join('');
   const shown = P.filter(pubVisible).length;
   return {rows: rows || `<li class="empty">No publications match. Clear the search or pick “All”.</li>`, shown, n};
@@ -825,6 +860,9 @@ function sortEvents(){
   l.forEach(e=>delete e.__i);
 }
 function collect(){
+  const groups = {};
+  document.querySelectorAll('#app input[data-topics]').forEach(cb=>{ (groups[cb.dataset.topics] ||= []); if(cb.checked) groups[cb.dataset.topics].push(cb.value); });
+  Object.entries(groups).forEach(([path,list])=>{ const p=getP(path); if(p){ p.topics = list.length ? list : topicsOf(p).slice(0,1); delete p.topic; } });
   document.querySelectorAll('#app [data-path]').forEach(el=>{
     const v = (el.tagName==='INPUT'||el.tagName==='SELECT') ? el.value.trim() : el.innerText.replace(/ /g,' ').replace(/\s*\n+\s*/g,' ').trim();
     setP(el.dataset.path, v);
@@ -832,7 +870,7 @@ function collect(){
 }
 function blankFor(k){
   const y = String(new Date().getFullYear());
-  if (k==='publications.items') return {title:'New Paper Title',url:'',authors:'Chen, W.; Coauthor, A.; Li, J.*',cite:'*Journal* '+y+', volume, pages.',year:y,press:'',topic:'elec'};
+  if (k==='publications.items') return {title:'New Paper Title',url:'',authors:'Chen, W.; Coauthor, A.; Li, J.*',cite:'*Journal* '+y+', volume, pages.',year:y,press:'',topics:['elec']};
   if (k==='events.items') return {date:'Month Day, Year',text:'Dr. Chen attended **Meeting name** in City, and gave an oral presentation "*Talk title*".',image:''};
   if (k==='about.honors') return {name:'New award',org:'Organization, '+y};
   if (k==='about.education') return {when:'MM/YYYY-present',what:'Position, Institution, Country',detail:'Research Advisor: Professor Name'};
@@ -919,6 +957,4 @@ render();
   else if (n<40) setTimeout(()=>hook(n+1),250);
 })(0);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
